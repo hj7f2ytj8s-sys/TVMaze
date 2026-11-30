@@ -27,7 +27,8 @@ All series data comes from the public [TVmaze API](https://www.tvmaze.com/api) (
 | `GET /api/search?q=<name>` | `GET /search/shows?q=<name>` | Search results |
 | `GET /api/shows/:id` | `GET /shows/:id?embed[]=episodes&embed[]=cast` | Detail page, episodes and cast in **one** call |
 
-- The browser never calls TVmaze directly; the local Express server does (`src/tvmaze.js`) and returns a cleaned-up version (only the fields the UI needs, HTML stripped from summaries, episodes grouped by season).
+- The browser asks only the local Express server for series data. The server calls TVmaze (`src/tvmaze.js`) and returns a cleaned-up version (only the fields the UI needs, HTML stripped from summaries, episodes grouped by season).
+- Posters and cast photos are an exception: the browser loads them directly from the image addresses TVmaze supplies, so TVmaze's image server receives your internet address.
 - TVmaze allows roughly 20 requests per 10 seconds. Responses are cached in memory for 5 minutes, and a `429` from TVmaze is shown to the user as "try again in a few seconds".
 
 ## Data persistence
@@ -102,9 +103,11 @@ docs/                test log and screenshots
 - Only English UI; summaries are shown in whatever language TVmaze provides.
 - If changing or removing an entry fails on the watchlist page, no error message is shown.
 - Requests to TVmaze have no timeout, and the cache has no size limit.
-- Tested on macOS with Node.js 26; Node.js 20 and other operating systems have not been tested.
+- If the watchlist file is damaged, the app shows an empty watchlist instead of an error message.
+- Tested on macOS with Node.js 26 only. The setup allows Node.js 20 or newer, but Node.js 20 reached its end of life in April 2026 and was not tested; neither were other operating systems.
 
 **Assistance**
 - AI: the code, tests and this README were drafted by Claude (Anthropic). Claude Code then installed the dependencies, ran the tests, clicked through the app in headless Chrome, took the screenshots, found and fixed the lockfile problem described above, and ran the publication audit ([`AUDIT.md`](AUDIT.md)).
 - External code: [Express](https://expressjs.com/) and [dotenv](https://github.com/motdotla/dotenv).
 - Data and images: [TVmaze](https://www.tvmaze.com/) under CC BY-SA.
+- License: the code is available under the [MIT License](LICENSE). It does not cover TVmaze's data and images.
