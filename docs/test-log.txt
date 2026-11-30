@@ -1,35 +1,44 @@
+TVmaze Explorer test log
+
+Date:     2026-11-30
+Code:     commit c90dc87 (fix/audit-round-3)
+System:   macOS, Node.js v26.13.1, Google Chrome 158 (headless)
+Method:   tests run by Claude Code. The browser walkthrough script is not part
+          of this repository.
+
+Automated tests (offline, fake TVmaze responses)
 
 > tvmaze-explorer@1.0.0 test
 > node --test
 
-✔ GET /api/search returns normalized results (71.960291ms)
-✔ GET /api/search without q returns 400 (2.939041ms)
-✔ GET /api/shows/:id returns seasons and cast (5.0105ms)
-✔ GET /api/shows/:id passes through 404 and 400 (5.688792ms)
-✔ watchlist CRUD round trip (19.315292ms)
-✔ frontend is served from / (3.108125ms)
-✔ test/fixtures.js (61.457584ms)
-✔ parseRoute recognises search, show and watchlist routes (2.229875ms)
-✔ formatYears handles running, ended and single-year shows (0.416375ms)
-✔ formatEpisodeCode pads numbers and labels specials (0.178584ms)
-✔ truncate cuts on a word boundary (0.255666ms)
-✔ stripHtml removes tags and decodes common entities (1.754375ms)
-✔ normalizeSearchResults maps fields and falls back to webChannel (0.292958ms)
-✔ normalizeSearchResults tolerates bad input (0.552209ms)
-✔ groupEpisodesBySeason sorts seasons and episodes, specials last (0.431333ms)
-✔ normalizeShowDetail returns show, seasons and cast (0.3385ms)
-✔ client builds correct URLs and encodes the query (0.938458ms)
-✔ client requests episodes and cast in one embedded call (0.330792ms)
-✔ client returns [] for empty query without calling the API (0.1455ms)
-✔ client caches responses within the TTL (0.294083ms)
-✔ client maps HTTP errors to TvmazeError with a status (0.76275ms)
-✔ client rejects invalid ids without calling the API (0.525958ms)
-✔ client reports network failures as 502 (0.266625ms)
-✔ validateEntry applies defaults and rejects bad input (1.285834ms)
-✔ list is empty when the file does not exist yet (4.808791ms)
-✔ upsert adds, persists to disk and updates status (4.340875ms)
-✔ concurrent upserts are not lost (4.774334ms)
-✔ remove deletes an entry and 404s for unknown ids (2.422208ms)
+✔ GET /api/search returns normalized results (35.255417ms)
+✔ GET /api/search without q returns 400 (2.874458ms)
+✔ GET /api/shows/:id returns seasons and cast (2.127ms)
+✔ GET /api/shows/:id passes through 404 and 400 (3.211666ms)
+✔ watchlist CRUD round trip (15.395041ms)
+✔ frontend is served from / (2.133625ms)
+✔ test/fixtures.js (50.896625ms)
+✔ parseRoute recognises search, show and watchlist routes (2.05475ms)
+✔ formatYears handles running, ended and single-year shows (0.105291ms)
+✔ formatEpisodeCode pads numbers and labels specials (0.076958ms)
+✔ truncate cuts on a word boundary (0.148667ms)
+✔ stripHtml removes tags and decodes common entities (1.514ms)
+✔ normalizeSearchResults maps fields and falls back to webChannel (0.20725ms)
+✔ normalizeSearchResults tolerates bad input (0.322667ms)
+✔ groupEpisodesBySeason sorts seasons and episodes, specials last (0.1985ms)
+✔ normalizeShowDetail returns show, seasons and cast (0.244334ms)
+✔ client builds correct URLs and encodes the query (0.283583ms)
+✔ client requests episodes and cast in one embedded call (0.265416ms)
+✔ client returns [] for empty query without calling the API (0.094583ms)
+✔ client caches responses within the TTL (0.174167ms)
+✔ client maps HTTP errors to TvmazeError with a status (0.402916ms)
+✔ client rejects invalid ids without calling the API (0.15475ms)
+✔ client reports network failures as 502 (0.493959ms)
+✔ validateEntry applies defaults and rejects bad input (0.721583ms)
+✔ list is empty when the file does not exist yet (3.574375ms)
+✔ upsert adds, persists to disk and updates status (3.092708ms)
+✔ concurrent upserts are not lost (2.347959ms)
+✔ remove deletes an entry and 404s for unknown ids (1.449416ms)
 ℹ tests 28
 ℹ suites 0
 ℹ pass 28
@@ -37,4 +46,21 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 329.177166
+ℹ duration_ms 231.707458
+
+Browser walkthrough (running app with the live TVmaze API)
+The last two checks delay a request inside the page. The first of them failed
+before the fix in this branch.
+
+PASS  search shows results
+PASS  series page opens
+PASS  season tabs and episodes are listed
+PASS  cast is listed
+PASS  series can be added to the watchlist
+PASS  watchlist page lists it
+PASS  status can be changed
+PASS  series can be removed
+PASS  a late series response does not replace the watchlist page (shown: My watchlist)
+PASS  the series chosen last is the one shown (shown: Breaking Bad)
+Console errors: none
+All checks passed
