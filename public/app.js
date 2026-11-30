@@ -111,15 +111,16 @@ function showCard(show) {
   );
 }
 
-async function renderShow(id) {
+async function renderShow(id, token) {
   app.replaceChildren(status('Loading series…'));
   let data;
   try {
     data = await api(`/api/shows/${id}`);
   } catch (err) {
-    app.replaceChildren(backLink(), status(err.message, true));
+    if (token === routeToken) app.replaceChildren(backLink(), status(err.message, true));
     return;
   }
+  if (token !== routeToken) return; // the user opened another page meanwhile
   const { show, seasons, cast, episodeCount } = data;
 
   const head = h('section', { class: 'detail-head' },
@@ -281,14 +282,20 @@ function renderWatchlist() {
 }
 
 // ---------- router ----------
+let routeToken = 0; // changes on every navigation, so late responses can be ignored
 async function route() {
+  const token = ++routeToken;
   const r = parseRoute(location.hash);
   document.title = 'TVmaze Explorer';
   for (const link of document.querySelectorAll('[data-nav]')) {
     link.classList.toggle('active', link.dataset.nav === (r.name === 'watchlist' ? 'watchlist' : 'search'));
   }
-  if (r.name === 'show') return renderShow(r.id);
-  if (r.name === 'watchlist') { await refreshWatchlist(); return renderWatchlist(); }
+  if (r.name === 'show') return renderShow(r.id, token);
+  if (r.name === 'watchlist') {
+    await refreshWatchlist();
+    if (token === routeToken) renderWatchlist();
+    return;
+  }
   return renderSearch(r.query);
 }
 
