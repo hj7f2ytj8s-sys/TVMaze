@@ -88,7 +88,7 @@ No secrets, `.env` files, email addresses or local paths were found.
 | 19 | Improvement | The test log gave no date, commit or Node.js version. | `docs/test-log.txt` | **Fixed:** tests rerun and log rewritten. |
 | 20 | Possible concern | A damaged watchlist file would appear as an empty watchlist. | `public/app.js`, `src/watchlist.js` | **Documented** in the README. |
 | 21 | Possible concern | Setup allows Node.js 20, which is past its end of life and untested. | `README.md`, `package.json` | **Documented** in the README. |
-| 22 | Possible concern | The challenge reads as the author's own experience, while the assistance note says Claude Code found and fixed it. | `README.md` | **Open:** to be rewritten by the author. |
+| 22 | Possible concern | The challenge reads as the author's own experience, while the assistance note says Claude Code found and fixed it. | `README.md` | **Fixed:** the section was rewritten and states that Claude Code found and fixed the problem. |
 
 The audit also repeated finding 9 (no license), which is now fixed.
 
@@ -104,7 +104,6 @@ On commit `c90dc87`, `npm test` passed and a browser walkthrough of the running 
 - The watchlist page error handling, request timeout and cache limit (finding 14).
 - A damaged watchlist file appears as an empty watchlist (finding 20).
 - Node.js 20 is allowed but past its end of life and untested (finding 21).
-- The challenge text still needs the author's own account (finding 22).
 
 ### Not verified
 
