@@ -82,16 +82,14 @@ docs/                test log and screenshots
 
 ## Learning
 
-- **Embedding requests**: TVmaze's `embed[]` parameter returns show, episodes and cast in one request instead of three, which matters with a rate limit.
-- **Dependency injection for testing**: the TVmaze client takes a `fetch` function and the app takes its client and store as arguments, so every part can be tested without network access.
-- **Safe rendering**: TVmaze summaries contain HTML. They are stripped on the server and the frontend only writes text with `textContent`, so no API data is ever injected as HTML.
-- **Small-scale persistence**: atomic writes and a write queue make a JSON file a reasonable store for a single-user local app.
+- I learned that the browser asks my own local server for series data, and the server then asks TVmaze. Images load directly from TVmaze.
+- I learned that one request can return a series together with its episodes and cast, instead of three separate requests. This matters because TVmaze only allows about 20 requests every 10 seconds, and answers are also saved for 5 minutes.
+- I learned that the watchlist is saved in a local file that is not uploaded to GitHub. It is first written to a temporary file and then renamed, so a crash cannot leave a half-written file.
 
-### Challenge: a clean install failed
-
-- **Problem**: `package-lock.json` listed different dependency versions than `package.json`. `npm install` silently rewrote the lockfile, so the app and tests ran fine, but `npm ci` (which installs exactly what the lockfile says) stopped with an error.
-- **Approach**: the unexpected change to the lockfile after installing was the clue. The failure was reproduced with `npm ci` on a copy of the committed files, the lockfile was regenerated from `package.json`, and `npm ci` and the tests were run again.
-- **Takeaway**: commit `package.json` and `package-lock.json` together, and test the setup from a clean copy, not only in a folder that already works.
+### Challenge: The install command failed
+- **Problem**: `npm ci`, the command that installs the project's packages, failed because package-lock.json did not match package.json.
+- **Approach**: Claude Code found and fixed the mismatch. I did not fix it myself.
+- **Takeaway**: The two files must match. If I add or change a package, both have to be updated together.
 
 ## Limitations and assistance
 
@@ -108,6 +106,7 @@ docs/                test log and screenshots
 
 **Assistance**
 - AI: the code, tests and this README were drafted by Claude (Anthropic). Claude Code then installed the dependencies, ran the tests, clicked through the app in headless Chrome, took the screenshots, found and fixed the lockfile problem described above, and ran the publication audit ([`AUDIT.md`](AUDIT.md)).
+- Claude (Opus 5.5, Anthropic) drafted the Learning section from a project summary written by Claude Code; I checked it and confirmed it is accurate.
 - External code: [Express](https://expressjs.com/) and [dotenv](https://github.com/motdotla/dotenv).
 - Data and images: [TVmaze](https://www.tvmaze.com/) under CC BY-SA.
 - License: the code is available under the [MIT License](LICENSE). It does not cover TVmaze's data and images.
